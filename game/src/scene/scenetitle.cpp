@@ -42,8 +42,8 @@ void SceneTitle::keyDown(Game& game, sf::Keyboard::Scan scan) {
     } else if (scan == Scan::Down || scan == Scan::D) {
         selected = (selected + 1) % 3;
     } else if (scan == Scan::Enter) {
-        if (selected == 0) game.changeSceneTo(SELECT);
-        else if (selected == 1) game.changeSceneTo(COLLECTION);
+        if (selected == 0) game.changeSceneTo(S_SELECT);
+        else if (selected == 1) game.changeSceneTo(S_COLLECTION);
         else if (selected == 2) game.window.close();
     }
     if (scan == Scan::Grave) {
@@ -54,9 +54,9 @@ void SceneTitle::keyDown(Game& game, sf::Keyboard::Scan scan) {
 void SceneTitle::mouseUp(Game& game, sf::Vector2f pos, sf::Mouse::Button button) {
     if (button == sf::Mouse::Button::Left) {
         if (buttonStart->contains(pos)) {
-            game.changeSceneTo(SELECT);
+            game.changeSceneTo(S_SELECT);
         } else if (buttonCollection->contains(pos)) {
-            game.changeSceneTo(COLLECTION);
+            game.changeSceneTo(S_COLLECTION);
         } else if (buttonQuit->contains(pos)) {
             game.window.close();
         }

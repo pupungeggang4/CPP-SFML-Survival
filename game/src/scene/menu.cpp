@@ -39,7 +39,7 @@ void Menu::keyDown(Game& game, sf::Keyboard::Scan scan) {
         if (selected == 0) game.menu = false;
         else if (selected == 1) {
             game.menu = false;
-            game.changeSceneTo(TITLE);
+            game.changeSceneTo(S_TITLE);
         } else if (selected == 2) {
             game.window.close();
         }
@@ -51,7 +51,7 @@ void Menu::mouseUp(Game& game, sf::Vector2f pos, sf::Mouse::Button button) {
         game.menu = false;
     } else if (buttonExit->contains(pos)) {
         game.menu = false;
-        game.changeSceneTo(TITLE);
+        game.changeSceneTo(S_TITLE);
     } else if (buttonQuit->contains(pos)) {
         game.window.close();
     }

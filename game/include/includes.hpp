@@ -17,8 +17,8 @@
 #include <SFML/Window.hpp>
 #include <SFML/System.hpp>
 
-enum SceneName {TITLE, SELECT, BATTLE, COLLECTION};
-enum State {NORMAL, REWARD};
+enum SceneName {S_TITLE, S_SELECT, S_BATTLE, S_COLLECTION};
+enum State {ST_NORMAL, ST_REWARD};
 enum Direction {LEFT, RIGHT, UP, DOWN};
 
 using std::shared_ptr;

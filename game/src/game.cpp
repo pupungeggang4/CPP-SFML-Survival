@@ -24,12 +24,12 @@ Game::Game() {
     Asset::loadAsset();
 
     scenes = std::unordered_map<int, shared_ptr<Scene>>({
-        {TITLE, make_shared<SceneTitle>()},
-        {SELECT, make_shared<SceneSelect>()},
-        {BATTLE, make_shared<SceneBattle>()},
-        {COLLECTION, make_shared<SceneCollection>()}
+        {S_TITLE, make_shared<SceneTitle>()},
+        {S_SELECT, make_shared<SceneSelect>()},
+        {S_BATTLE, make_shared<SceneBattle>()},
+        {S_COLLECTION, make_shared<SceneCollection>()}
     });
-    scene = scenes[TITLE];
+    scene = scenes[S_TITLE];
     scene->ready(*this);
 
     field = make_shared<Field>();

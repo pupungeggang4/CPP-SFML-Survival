@@ -23,7 +23,7 @@ void SceneBattle::ready(Game& game) {
 
 void SceneBattle::update(Game& game) {
     if (game.menu == false) {
-        if (game.state == NORMAL) {
+        if (game.state == ST_NORMAL) {
             game.field->update(game);
         }
     }
@@ -43,7 +43,7 @@ void SceneBattle::render(Game& game) {
     barEnergy->render(game);
     buttonMenu->render(game);
 
-    if (game.state == REWARD) {
+    if (game.state == ST_REWARD) {
         windowReward->render(game);
     }
 
@@ -66,7 +66,7 @@ void SceneBattle::keyDown(Game& game, sf::Keyboard::Scan scan) {
             game.menu = true;
         }
 
-        if (game.state == REWARD) {
+        if (game.state == ST_REWARD) {
             windowReward->keyDown(game, scan);
         }
     }
@@ -84,7 +84,7 @@ void SceneBattle::mouseUp(Game& game, sf::Vector2f pos, sf::Mouse::Button button
                 game.menu = true;
             }
 
-            if (game.state == REWARD) {
+            if (game.state == ST_REWARD) {
                 windowReward->mouseUp(game, pos, button);
             }
         }

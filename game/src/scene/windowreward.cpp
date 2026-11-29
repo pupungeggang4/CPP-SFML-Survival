@@ -46,7 +46,7 @@ void WindowReward::keyDown(Game& game, sf::Keyboard::Scan scan) {
 
     if (scan == Scan::Left || scan == Scan::A) selected = (selected + 2) % 3;
     else if (scan == Scan::Right || scan == Scan::D) selected = (selected + 1) % 3;
-    else if (scan == Scan::Enter) game.state = NORMAL;
+    else if (scan == Scan::Enter) game.state = ST_NORMAL;
 }
 
 void WindowReward::mouseUp(Game& game, sf::Vector2f pos, sf::Mouse::Button button) {
@@ -54,5 +54,5 @@ void WindowReward::mouseUp(Game& game, sf::Vector2f pos, sf::Mouse::Button butto
         if (buttonSelect[i]->contains(pos)) selected = i;
     }
 
-    if (buttonOk->contains(pos)) game.state = NORMAL;
+    if (buttonOk->contains(pos)) game.state = ST_NORMAL;
 }

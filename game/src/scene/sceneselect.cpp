@@ -64,7 +64,7 @@ void SceneSelect::keyDown(Game& game, sf::Keyboard::Scan scan) {
     using Scan = sf::Keyboard::Scan;
 
     if (scan == Scan::Escape) {
-        game.changeSceneTo(TITLE);
+        game.changeSceneTo(S_TITLE);
         return;
     }
 
@@ -78,8 +78,8 @@ void SceneSelect::keyDown(Game& game, sf::Keyboard::Scan scan) {
         }
     } else {
         if (selected != -1) {
-            game.changeSceneTo(BATTLE);
-            game.state = REWARD;
+            game.changeSceneTo(S_BATTLE);
+            game.state = ST_REWARD;
         }
     }
 }
@@ -87,7 +87,7 @@ void SceneSelect::keyDown(Game& game, sf::Keyboard::Scan scan) {
 void SceneSelect::mouseUp(Game& game, sf::Vector2f pos, sf::Mouse::Button button) {
     if (button == sf::Mouse::Button::Left) {
         if (buttonBack->contains(pos)) {
-            game.changeSceneTo(TITLE);
+            game.changeSceneTo(S_TITLE);
         }
 
         for (int i = 0; i < 9; i++) {
@@ -99,8 +99,8 @@ void SceneSelect::mouseUp(Game& game, sf::Vector2f pos, sf::Mouse::Button button
 
         if (buttonStart->contains(pos)) {
             if (selected != -1) {
-                game.changeSceneTo(BATTLE);
-                game.state = REWARD;
+                game.changeSceneTo(S_BATTLE);
+                game.state = ST_REWARD;
             }
         }
     }
